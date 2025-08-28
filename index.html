@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bengala Inteligente - SecureStep</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+    body {
+      background: #f7f8fc;
+      color: #2d3436;
+    }
+header {
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  padding: 15px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+header .logo {
+  height: 100px; 
+}
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 10%;
+      background: #fff;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      max-width: 500px;
+    }
+    .hero-text h1 {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .hero-text span {
+      color: #8cc751;
+    }
+    .btn {
+      background: #8cc751;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #fff;
+      font-weight: bold;
+    }
+    .hero img {
+      max-width: 280px;
+    }
+    .benefits {
+      background: #0c1c23;
+      color: #fff;
+      text-align: center;
+      padding: 60px 10%;
+    }
+    .benefits h2 {
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+    }
+    .benefits span {
+      color: #8cc751;
+    }
+    .cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #122830;
+      padding: 20px;
+      border-radius: 12px;
+      width: 230px;
+      text-align: left;
+    }
+    .card h3 {
+      color: #8cc751;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 10%;
+      background: #fff;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .product img {
+      max-width: 250px;
+      margin-right: 20px;
+    }
+    .checkout {
+      background: #0c1c23;
+      padding: 20px;
+      border-radius: 12px;
+      color: #fff;
+      width: 320px;
+    }
+    .checkout h3 {
+      margin-bottom: 15px;
+      color: #8cc751;
+    }
+    .checkout input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 15px;
+    }
+    .payments {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .payments img {
+      height: 35px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 6px;
+    }
+footer {
+  margin-top: 40px;
+  font-size: 0.95rem;
+}
+.footer-top {
+  background: #a6d672; 
+  text-align: center;
+  padding: 10px;
+}
+.footer-top h1 {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.footer-bottom {
+  background: #062027; 
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 10%;
+  flex-wrap: wrap;
+}
+.footer-bottom ul {
+  list-style: none;
+  margin-top: 5px;
+}
+.footer-bottom ul li {
+  margin-bottom: 5px;
+}
+.footer-bottom .right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-bottom .right p {
+  margin: 5px 0;
+}
+
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+<header>
+  <img src="./img/securestep.png" alt="logo" class="logo">
+</header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>A bengala inteligente que guia você com <span>tecnologia</span> de ponta</h1>
+      <button class="btn" id="saibaMais">Saiba mais</button>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/2972/2972479.png" alt="Pessoa com bengala">
+  </section>
+  <section class="benefits" id="beneficios">
+    <h2>Por que escolher a Bengala <span>Inteligente</span>?</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Tecnologia Inclusiva</h3>
+        <p>Integra Inteligência Artificial, sensores e áudio no ouvido para criar uma experiência acessível e intuitiva.</p>
+      </div>
+      <div class="card">
+        <h3>Mais Segurança</h3>
+        <p>Detecta obstáculos em tempo real e informa distância com precisão, reduzindo riscos durante o trajeto.</p>
+      </div>
+      <div class="card">
+        <h3>Independência</h3>
+        <p>O usuário pode se locomover sozinho com mais confiança, sem depender de auxílio constante.</p>
+      </div>
+      <div class="card">
+        <h3>Localização Inteligente</h3>
+        <p>Informa rua, bairro e cidade ao simples toque de um botão, orientando o usuário em qualquer lugar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTO -->
+  <section class="product">
+    <div>
+      <img src="https://cdn-icons-png.flaticon.com/512/4105/4105443.png" alt="Bengala Inteligente">
+      <img src="https://cdn-icons-png.flaticon.com/512/4105/4105444.png" alt="Bengala Dobrável">
+    </div>
+    <div class="checkout">
+      <h3>Comprar agora</h3>
+      <input type="email" id="email" placeholder="Ex: email@exemplo.com">
+      <button class="btn" id="comprarBtn">Finalizar compra</button>
+      <div class="payments">
+        <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Pix">
+        <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Visa">
+        <img src="https://cdn-icons-png.flaticon.com/512/196/196562.png" alt="Mastercard">
+        <img src="https://cdn-icons-png.flaticon.com/512/196/196563.png" alt="Elo">
+        <img src="https://cdn-icons-png.flaticon.com/512/6124/6124991.png" alt="Google Pay">
+      </div>
+    </div>
+  </section>
+
+<footer>
+  <div class="footer-top">
+    <h1>👁 SecureStep</h1>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="left">
+      <p><strong>Integrantes</strong></p>
+      <ul>
+        <li>Andrey Montibeller</li>
+        <li>Gustavo Martins</li>
+        <li>Rafael Leal</li>
+        <li>Rian Eduardo</li>
+        <li>Samuel Boaz</li>
+      </ul>
+    </div>
+
+    <div class="right">
+      <p><strong>Siga-nos</strong></p>
+      <p>📷 @securestep_</p>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Botão "Saiba mais" rola até benefícios
+    document.getElementById("saibaMais").addEventListener("click", () => {
+      document.getElementById("beneficios").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Compra com validação de email
+    document.getElementById("comprarBtn").addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      if (email === "" || !email.includes("@")) {
+        alert("⚠️ Por favor, insira um e-mail válido.");
+      } else {
+        alert("✅ Obrigado pela compra! Entraremos em contato no e-mail: " + email);
+      }
+    });
+  </script>
+
+</body>
+</html>
