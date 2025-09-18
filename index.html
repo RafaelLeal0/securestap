@@ -242,28 +242,106 @@
       font-size: 1.2rem;
       font-weight: bold;
     }
-    .footer-bottom {
-      background: #062027; 
+    .footer-bottom.custom-footer {
+      background: #062027;
       color: #fff;
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       padding: 30px 10%;
       flex-wrap: wrap;
+      gap: 20px;
     }
-    .footer-bottom ul {
-      list-style: none;
-      margin-top: 5px;
+    .footer-col {
+      flex: 1;
+      min-width: 180px;
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
-    .footer-bottom ul li {
-      margin-bottom: 5px;
+    .footer-col.app {
+      text-align: center;
     }
-    .footer-bottom .right {
+    .footer-col.app .app-name {
+      background: #fff;
+      color: #062027;
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      display: inline-block;
+      margin-bottom: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      margin-top: 15px;
+    }
+    .footer-col.app .app-name:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .footer-col.app .app-buttons {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      align-items: center;
     }
-    .footer-bottom .right p {
-      margin: 5px 0;
+    .footer-col.app .app-buttons img {
+      transition: transform 0.3s ease;
+    }
+    .footer-col.app .app-buttons img:hover {
+      transform: scale(1.1);
+    }
+    .applestore {
+      height: 45px !important;
+    }
+    .googleplay {
+      height: 40px; 
+    }
+    .footer-col.social {
+      text-align: right;
+    }
+    .footer-col.social .instagram {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      transition: transform 0.3s ease;
+    }
+    .footer-col.social .instagram:hover {
+      transform: scale(1.05);
+    }
+    .footer-col.social .instagram img {
+      height: 28px;
+    }
+    .footer-col.integrantes ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 15px;
+    }
+    .footer-col.integrantes li {
+      margin-bottom: 5px;
+      transition: transform 0.3s ease, color 0.3s ease;
+      cursor: default;
+    }
+    .footer-col.integrantes li:hover {
+      transform: translateX(5px);
+      color: #B5DB6A;
+    }
+    @media (max-width: 900px) {
+      .footer-bottom.custom-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 5%;
+      }
+      .footer-col.social {
+        text-align: center;
+        justify-content: center;
+      }
+      .footer-col.social .instagram {
+        justify-content: center;
+      }
     }
     @keyframes fadeIn {
       from { opacity: 0; }
@@ -296,6 +374,10 @@
       70%  { transform: scale(1.05);}
       100% { transform: scale(1);}
     }
+    @keyframes slideInFooter {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
@@ -316,7 +398,7 @@
       <div class="card">
         <img src="./img/tecnologia.png" alt="tecnologia" style="width: 90px; height: 90px; margin-bottom: 20px; margin-top: 15px;">
         <h3>Tecnologia Inclusiva</h3>
-        <p>Integra Inteligência Artificial, sensores e áudio no ouvido para criar uma experiência acessível e intuitiva.</p>
+        <p>Integra Inteligência Artificial, sensores and áudio no ouvido para criar uma experiência acessível e intuitiva.</p>
       </div>
       <div class="card">
         <img src="./img/seguranca.png" alt="segurança" style="width: 90px; height: 90px; margin-bottom: 20px; margin-top: 15px;">
@@ -352,9 +434,8 @@
   <div class="footer-top">
     <img src="./img/securestep2.png" alt="logo" class="logo2">
   </div>
-
-  <div class="footer-bottom">
-    <div class="left">
+  <div class="footer-bottom custom-footer">
+    <div class="footer-col integrantes">
       <p><strong>Integrantes</strong></p>
       <ul>
         <li>Andrey Montibeller</li>
@@ -364,10 +445,22 @@
         <li>Samuel Boaz</li>
       </ul>
     </div>
-
-    <div class="right">
+    <div class="footer-col app">
+      <p><strong>Baixe o App agora</strong></p>
+      <div class="app-name">
+        <span>Secure Step</span>
+      </div>
+      <div class="app-buttons">
+        <img src="./img/appstore.png" alt="App Store" class="applestore">
+        <img src="./img/googleplay.png" alt="Google Play" class="googleplay">
+      </div>
+    </div>
+    <div class="footer-col social">
       <p><strong>Siga-nos</strong></p>
-      <p>📷 @securestep_</p>
+      <div class="instagram">
+        <img src="./img/logoinsta.png" alt="Instagram">
+        <span>@securestep_</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -403,6 +496,19 @@
     }
     window.addEventListener('scroll', animateCards);
     animateCards();
+    const footerCols = document.querySelectorAll('.footer-col');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    footerCols.forEach(col => {
+      observer.observe(col);
+    });
   });
 </script>
 </body>
