@@ -63,6 +63,49 @@
       transition: transform 0.3s, box-shadow 0.3s;
       animation: pulse 2s infinite;
     }
+
+  /* === ALERTA CUSTOMIZADO === */
+  .custom-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(30, 30, 30, 0.9);
+    color: #fff;
+    padding: 18px 28px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+    z-index: 9999;
+    opacity: 0;
+    backdrop-filter: blur(6px);
+    animation: fadeInPop 0.4s forwards;
+  }
+
+  .custom-alert.success {
+    border: 1px solid rgba(0, 255, 120, 0.6);
+  }
+
+  .custom-alert.error {
+    border: 1px solid rgba(255, 80, 80, 0.7);
+  }
+
+  .alert-icon {
+    font-size: 1.4rem;
+  }
+
+  @keyframes fadeInPop {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  @keyframes fadeOutPop {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+  }
     .btn {
       color: #fff;
     }
@@ -477,55 +520,101 @@
 </footer>
 
 <script>
+  // === ALERTA CENTRALIZADO ===
+  function showAlert(message, type = "success") {
+    // Remove alerta anterior (se existir)
+    const oldAlert = document.querySelector(".custom-alert");
+    if (oldAlert) {
+      oldAlert.style.animation = "fadeOutPop 0.4s forwards";
+      setTimeout(() => oldAlert.remove(), 400);
+    }
+
+    // Cria o novo alerta
+    const alert = document.createElement("div");
+    alert.classList.add("custom-alert", type);
+
+    const icon = document.createElement("div");
+    icon.classList.add("alert-icon");
+    icon.textContent = type === "success" ? "✅" : "⚠️";
+
+    const msg = document.createElement("div");
+    msg.textContent = message;
+
+    alert.appendChild(icon);
+    alert.appendChild(msg);
+    document.body.appendChild(alert);
+
+    // Remove após 3 segundos
+    setTimeout(() => {
+      alert.style.animation = "fadeOutPop 0.4s forwards";
+      setTimeout(() => alert.remove(), 400);
+    }, 3000);
+  }
+
+  // === BOTÃO “Saiba Mais” ===
   document.getElementById("saibaMais").addEventListener("click", () => {
     document.getElementById("beneficios").scrollIntoView({ behavior: "smooth" });
   });
 
-  document.getElementById("comprarBtn").addEventListener("click", () => {
+  // === BOTÃO “Fazer Pedido” ===
+  document.getElementById("comprarBtn").addEventListener("click", (e) => {
+    e.preventDefault(); // evita recarregar a página
+
     const nome = document.getElementById("nome").value.trim();
     const email = document.getElementById("email").value.trim();
     const telefone = document.getElementById("telefone").value.trim();
     const mensagem = document.getElementById("mensagem").value.trim();
 
-    if (!nome) {
-      alert("⚠️ Por favor, insira seu nome.");
+    // Validações com alerts centralizados
+    if (nome === "") {
+      showAlert("Por favor, insira seu nome.", "error");
       return;
     }
-    if (!email || !email.includes("@")) {
-      alert("⚠️ Por favor, insira um e-mail válido.");
+    if (!email.includes("@") || !email.includes(".")) {
+      showAlert(" Por favor, insira um e-mail válido.", "error");
       return;
     }
-    if (!telefone || isNaN(telefone)) {
-      alert("⚠️ Por favor, insira um telefone válido.");
+    if (!/^[0-9]+$/.test(telefone)) {
+      showAlert(" O telefone deve conter apenas números.", "error");
       return;
     }
-    if (!mensagem) {
-      alert("⚠️ Por favor, insira uma mensagem.");
+    if (mensagem === "") {
+      showAlert("Por favor, insira uma mensagem.", "error");
       return;
     }
 
-    alert(`✅ Obrigado, ${nome}! Recebemos seu pedido e entraremos em contato pelo e-mail: ${email}.`);
+    // Mensagem de sucesso
+    showAlert(` Obrigado, ${nome}! Recebemos seu pedido e entraremos em contato pelo e-mail: ${email}.`, "success");
+
+    // Limpa os campos
+    document.getElementById("nome").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("telefone").value = "";
+    document.getElementById("mensagem").value = "";
   });
 
+  // === ANIMAÇÕES DOS CARDS E RODAPÉ ===
   document.addEventListener("DOMContentLoaded", function() {
     const cards = document.querySelectorAll('.card');
+
     function animateCards() {
       cards.forEach((card, idx) => {
         const rect = card.getBoundingClientRect();
         if (rect.top < window.innerHeight - 50) {
           card.style.opacity = 1;
-          if ((idx % 2) === 0) {
+          if (idx % 2 === 0) {
             card.classList.add('fade-in-left');
-            card.classList.remove('fade-in-right');
           } else {
             card.classList.add('fade-in-right');
-            card.classList.remove('fade-in-left');
           }
         }
       });
     }
+
     window.addEventListener('scroll', animateCards);
     animateCards();
+
+    // Animação do rodapé
     const footerCols = document.querySelectorAll('.footer-col');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -535,11 +624,11 @@
         }
       });
     }, { threshold: 0.1 });
-    
-    footerCols.forEach(col => {
-      observer.observe(col);
-    });
+
+    footerCols.forEach(col => observer.observe(col));
   });
 </script>
+
+
 </body>
 </html>
