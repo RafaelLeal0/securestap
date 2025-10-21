@@ -37,7 +37,7 @@
       padding: 60px 10%;
       background: #fff;
       flex-wrap: wrap;
-      height: 625px;
+      min-height: 625px;
     }
     .hero-text {
       max-width: 500px;
@@ -148,7 +148,7 @@
       color: #fff;
       text-align: center;
       padding: 60px 10%;
-      height: 560px;
+      min-height: 560px;
     }
     .benefits h2 {
       font-size: 1.8rem;
@@ -172,8 +172,10 @@
       text-align: left;
       transition: transform 0.3s, box-shadow 0.3s;
       opacity: 0;
-      height: 330px;
-      overflow: hidden;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .card.fade-in-left {
       animation: fadeInLeft 1s forwards;
@@ -376,21 +378,168 @@
       transform: translateX(5px);
       color: #B5DB6A;
     }
-    @media (max-width: 900px) {
-      .footer-bottom.custom-footer {
+    
+    /* CORREÇÕES DE RESPONSIVIDADE PARA OS CARDS */
+    @media (max-width: 1200px) {
+      .cards {
+        gap: 15px;
+      }
+      .card {
+        width: 220px;
+      }
+    }
+    
+    @media (max-width: 1024px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+      }
+
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+
+      .cego img {
+        max-width: 400px;
+        margin-left: 0;
+      }
+
+      .benefits {
+        padding: 60px 5%;
+      }
+      
+      .cards {
+        gap: 15px;
+      }
+      
+      .card {
+        width: 45%;
+        min-height: auto;
+        height: auto;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 40px 5%;
+        min-height: auto;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .btn1 {
+        margin: 20px auto 0;
+        position: static;
+      }
+
+      .benefits {
+        padding: 50px 5%;
+        min-height: auto;
+      }
+      
+      .benefits h2 {
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+      }
+
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .card {
+        width: 90%;
+        max-width: 350px;
+        min-height: auto;
+        margin-bottom: 20px;
+      }
+      
+      .card img {
+        width: 70px;
+        height: 70px;
+      }
+
+      .product {
+        flex-direction: column;
+        padding: 40px 5%;
+      }
+
+      .checkout {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      footer .footer-bottom.custom-footer {
         flex-direction: column;
         align-items: center;
         text-align: center;
         padding: 30px 5%;
       }
+
       .footer-col.social {
         text-align: center;
-        justify-content: center;
-      }
-      .footer-col.social .instagram {
-        justify-content: center;
       }
     }
+    
+    @media (max-width: 480px) {
+      header .logo {
+        height: 130px;
+      }
+
+      .hero-text h1 {
+        font-size: 1.6rem;
+      }
+
+      .benefits {
+        padding: 40px 5%;
+      }
+      
+      .benefits h2 {
+        font-size: 1.4rem;
+      }
+
+      .card {
+        width: 95%;
+        padding: 15px;
+      }
+
+      .card p {
+        font-size: 0.9rem;
+      }
+      
+      .checkout {
+        padding: 15px;
+      }
+
+      .footer-col {
+        text-align: center;
+        width: 100%;
+      }
+    }
+    
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        justify-content: center;
+        text-align: left;
+        gap: 40px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        max-width: 400px;
+      }
+
+      .hero img {
+        max-width: 320px;
+      }
+    }
+    
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -426,6 +575,7 @@
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    
   </style>
 </head>
 <body>
